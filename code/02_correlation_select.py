@@ -2,7 +2,7 @@
 
 Computes Pearson correlation coefficient (r) and two-sided p-value against
 moisture% for all features across All, Green, and Brown segments (243 total),
-retaining features with |r| >= 0.80 and p < 0.01 into Correlated_FULL.csv.
+retaining features with |r| > 0.80 and p < 0.01 into Correlated_FULL.csv.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def run_correlation_selection(
                 r_val, p_val = 0.0, 1.0
             else:
                 r_val, p_val = pearsonr(x, y)
-            selected = (abs(r_val) >= corr_threshold) and (p_val < pvalue_threshold)
+            selected = (abs(r_val) > corr_threshold) and (p_val < pvalue_threshold)
             corr_rows.append(
                 {
                     "segment": seg,
@@ -97,7 +97,7 @@ def run_correlation_selection(
     seg_counts = sel_df["segment"].value_counts().to_dict()
     print(f"[Correlation] Studied variables: {len(corr_df)}")
     print(
-        f"[Correlation] Retained variables (|r| >= {corr_threshold}, p < {pvalue_threshold}): "
+        f"[Correlation] Retained variables (|r| > {corr_threshold}, p < {pvalue_threshold}): "
         f"{len(sel_df)} -> {seg_counts}"
     )
     print(f"[Correlation] Top 5 predictors:")
