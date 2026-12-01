@@ -27,12 +27,16 @@ flowchart LR
     B --> C["HSV Band-Stop Denoise<br/>Reject Hue ∈ [100, 140]"]
     C --> D["HSV Color-Splitting<br/>Full / Green / Brown"]
     D --> E["Color Feature Extraction<br/>81 features × 3 = 243"]
-    E --> F["Pearson Screening<br/>|r| ≥ 0.80, p < 0.01 → 38"]
+    E --> F["Pearson Screening<br/>|r| > 0.80, p < 0.01 → 38"]
     F --> G["Z-Score OLS Regression<br/>10-Decile Stratified 85/15"]
     G --> H["Predicted Moisture (%)<br/>+ ANOVA & Diagnostics"]
 ```
 
 ---
+
+The camera-ready paper gives two candidate counts: Section IV.D reports 78 per segment (234 total), while the conclusion reports 243. The archived feature tables contain 81 per segment. Screening those tables retains 38 predictors. Section V reports RMSE 2.270, MAE 1.703, MAPE 9.75%, and R² 0.840. The published condition number (9.29 × 10⁶) differs from the repository's saved standardized-design diagnostic. The original training notebook and numerical environment have not been recovered.
+
+The older 296-sample Drive feature exports match the three archived GitHub feature tables after sorting by sample ID (maximum absolute numeric difference below `1.2e-13`). The later Drive model uses 512 samples and 24 predictors. With NumPy 1.26.4, SciPy 1.17.1, and scikit-learn 1.9.1, `python code/run_pipeline.py` retained the paper's 38 predictor names and reran the 251/45 split on `Correlated_FULL.xlsx`, yielding RMSE 2.271, MAE 1.707, MAPE 9.77%, and R² 0.840. The standardized training matrix is numerically rank-deficient at the current scikit-learn cutoff, so a change of solver or dependency version can alter the fit.
 
 ## Dataset
 
@@ -61,7 +65,7 @@ Evaluated using a 10-decile stratified 85/15 split (`N_train = 251`, `N_test = 4
 | Metric | Value |
 | :--- | :---: |
 | Total Studied Variables | 243 (81 × 3 segments) |
-| Retained Features (`\|r\| ≥ 0.80`, `p < 0.01`) | 38 (36 Green + 2 Full) |
+| Retained Features (`\|r\| > 0.80`, `p < 0.01`) | 38 (36 Green + 2 Full) |
 | Top Single Predictor | Green `Entropy_S` (`r = +0.8964`, `p = 6.51e-106`) |
 | Held-out **RMSE** | **2.270%** |
 | Held-out **MAE** | **1.703%** |
