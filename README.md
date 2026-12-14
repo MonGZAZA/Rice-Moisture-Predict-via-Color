@@ -40,10 +40,6 @@ flowchart LR
 
 ---
 
-Section IV.E of the paper specifies a strict Pearson cutoff of `|r| > 0.80` with `p < 0.01`. Section V.A describes an inclusive cutoff. None of the archived candidates have `|r| = 0.80`, so both rules retain the same 38 predictors. Section IV.D reports 78 candidates per segment (234 total), and Section VI reports 243. The archived All, Green, and Brown feature tables contain 81 candidates each, agreeing with Section VI. [Published study](https://doi.org/10.1109/iSAI-NLP66160.2025.11320486)
-
-The earlier 296-sample Drive feature exports match the three archived GitHub feature tables after sorting by sample ID (maximum absolute numeric difference below `1.2e-13`). The later 512-sample Drive model uses 24 predictors.
-
 ## Dataset
 
 ### Data Collection & Setup
