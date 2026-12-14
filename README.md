@@ -34,7 +34,7 @@ flowchart LR
 
 ---
 
-The camera-ready paper gives two candidate counts: Section IV.D reports 78 per segment (234 total), while the conclusion reports 243. The archived feature tables contain 81 per segment. Screening those tables retains 38 predictors. Section V reports RMSE 2.270, MAE 1.703, MAPE 9.75%, and R² 0.840. The published condition number (9.29 × 10⁶) differs from the repository's saved standardized-design diagnostic. Numerical equivalence to the original training run is unverified.
+Section IV.E of the paper specifies a strict Pearson cutoff of `|r| > 0.80` with `p < 0.01`. Section V.A describes an inclusive cutoff. None of the archived candidates have `|r| = 0.80`, so both rules retain the same 38 predictors. Section IV.D reports 78 candidates per segment (234 total), and Section VI reports 243. The archived All, Green, and Brown feature tables contain 81 candidates each, agreeing with Section VI. [Published study](https://doi.org/10.1109/iSAI-NLP66160.2025.11320486)
 
 ## Dataset
 
@@ -72,6 +72,19 @@ Evaluated using a 10-decile stratified 85/15 split (`N_train = 251`, `N_test = 4
 | Training **R² / Adjusted R²** | 0.901 / 0.884 |
 | Regression ANOVA **F(38, 212)** | 51.013 (`p = 7.11e-87`) |
 | Regression ANOVA **SS_Total / MS_Res** | 8431.127 / 3.9198 |
+
+### Archived workbook rerun
+
+Run `python code/run_pipeline.py --mode train --seed 42` from the repository root. The pipeline screens the three archived feature tables before splitting, preserves the order of the 38 retained predictors, and fits OLS with an intercept on training-set z-scores from `data/features/Correlated_FULL.xlsx`. The ten-decile split uses 251 training and 45 test samples.
+
+| Held-out metric | Paper (Section V.C) | PR #1 | Workbook rerun |
+| :--- | ---: | ---: | ---: |
+| RMSE (percentage points) | 2.270 | 2.271 | 2.271 |
+| MAE (percentage points) | 1.703 | 1.707 | 1.707 |
+| MAPE | 9.75% | 9.77% | 9.77% |
+| R² | 0.840 | 0.840 | 0.840 |
+
+Section V.B reports a condition number of 9.29 × 10⁶. The rerun gives approximately 1.21 × 10¹⁵ for the standardized training design matrix including the intercept, consistent with the committed diagnostic in [`outputs/metrics_summary.json`](outputs/metrics_summary.json). The cause of the gap remains unverified. Both values indicate severe multicollinearity.
 
 ### Actual vs. Predicted Moisture
 
