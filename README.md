@@ -4,7 +4,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?logo=github)](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](code/requirements.txt)
 
-Official implementation and dataset for our paper:
+Official implementation, sample images, and archived feature tables for our paper:
 
 > **[Developing Prediction Model for Estimating Moisture of Rice Paddy using Correlation Between Color Values of Rice Paddy and Moisture Content](https://ieeexplore.ieee.org/document/11320486)**  
 > *Kirati Pothidang, Ritchanon Bunseng, Waiyawat Suansawan*  
@@ -49,12 +49,20 @@ The earlier 296-sample Drive feature exports match the three archived GitHub fea
   - **Main Dataset (`0001.jpg`–`0296.jpg`, 296 samples, Jun 2024 – Apr 2025):** Initial collection used for feature selection (`data/features/`), OLS model training, and all results reported in the IEEE iSAI-NLP 2025 paper and `outputs/`.
   - **Extra Dataset (`data/extra_dataset/`, `0297.jpg`–`0512.jpg`, 216 samples, Jul 2025 – Aug 2025):** Additional samples collected afterward under the exact same FUJIFILM X100T lightbox setup (moisture `12.7%`–`30.1%`, mean `21.28%`), stored separately with its own `mapping.csv` and `pictures/`.
 
-| File / Folder | Samples | Moisture Range | Description |
+| Data | Samples | Moisture Range | Access |
 | :--- | :---: | :---: | :--- |
-| `data/mapping.csv` | **296** | 9.6% – 30.2% (mean 21.08%) | Ground-truth moisture labels (`0001.jpg`–`0296.jpg`) |
-| `data/pictures/` | **296** | — | Raw FUJIFILM X100T lightbox paddy images (`0001.jpg`–`0296.jpg`) |
-| `data/features/` | **296** | 9.6% – 30.2% (mean 21.08%) | Extracted color feature tables (`All_color.csv`, `Green_color.csv`, `Brown_color.csv`, `Correlated_FULL.xlsx`) |
-| `data/extra_dataset/` | **216** | 12.7% – 30.1% (mean 21.28%) | Later collection (`mapping.csv` + `pictures/` for `0297.jpg`–`0512.jpg`) |
+| Study photos and reference labels | **296** | 9.6% – 30.2% (mean 21.08%) | Available by request |
+| Additional photos and reference labels | **216** | 12.7% – 30.1% (mean 21.28%) | Available by request |
+| Study feature tables and workbook | **296** | 9.6% – 30.2% (mean 21.08%) | Public in [`data/features/`](data/features/) |
+| Demo image samples | **45** | — | Public in the [web demo](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/) |
+
+### Dataset access
+
+Email [Kirati Pothidang](mailto:pkirati711@gmail.com?subject=Rice%20moisture%20dataset%20access) with your GitHub username and a short description of your intended use. Approved researchers receive access to the private dataset repository, which contains the 512 full-resolution photos and their original moisture label files.
+
+After approval, clone the private repository with Git LFS enabled and run `git lfs pull`. Copy its `data/` contents into this repository's `data/` folder, preserving relative paths. The study images and labels go in `data/pictures/` and `data/mapping.csv`. The additional collection goes in `data/extra_dataset/`.
+
+Install dependencies with `python -m pip install -r code/requirements.txt`. From the repository root, run `python code/run_pipeline.py --mode extract_and_train --seed 42` to extract features and fit OLS on the 296 study images. The additional 216 images are distributed for separate use. Full extraction regenerates the feature tables in the working checkout. To reproduce the archived workbook evaluation, use the `--mode train` command under [Archived workbook rerun](#archived-workbook-rerun) with the public files.
 
 ---
 
@@ -106,16 +114,11 @@ rice-moisture-prediction/
 ├── README.md
 ├── .gitignore
 ├── data/
-│   ├── mapping.csv                        # Ground-truth moisture labels (0001.jpg–0296.jpg)
-│   ├── pictures/                          # Raw lightbox images (0001.jpg–0296.jpg)
-│   ├── features/                          # Extracted 296-sample color feature tables
-│   │   ├── All_color.csv
-│   │   ├── Green_color.csv
-│   │   ├── Brown_color.csv
-│   │   └── Correlated_FULL.xlsx
-│   └── extra_dataset/                     # Later collection (0297.jpg–0512.jpg)
-│       ├── mapping.csv
-│       └── pictures/
+│   └── features/                          # Extracted 296-sample color feature tables
+│       ├── All_color.csv
+│       ├── Green_color.csv
+│       ├── Brown_color.csv
+│       └── Correlated_FULL.xlsx
 ├── code/
 │   ├── config.py                          # Hyperparameters, HSV ranges, and feature manifest
 │   ├── 01_preprocess_and_extract.py       # Crop, Hue denoise, HSV split, 81×3 color features

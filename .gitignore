@@ -7,3 +7,8 @@ __pycache__/
 venv/
 *.tmp
 ~$*
+
+# Full dataset restored locally after access is granted
+/data/pictures/
+/data/mapping.csv
+/data/extra_dataset/
