@@ -36,6 +36,8 @@ flowchart LR
 
 Section IV.E of the paper specifies a strict Pearson cutoff of `|r| > 0.80` with `p < 0.01`. Section V.A describes an inclusive cutoff. None of the archived candidates have `|r| = 0.80`, so both rules retain the same 38 predictors. Section IV.D reports 78 candidates per segment (234 total), and Section VI reports 243. The archived All, Green, and Brown feature tables contain 81 candidates each, agreeing with Section VI. [Published study](https://doi.org/10.1109/iSAI-NLP66160.2025.11320486)
 
+The earlier 296-sample Drive feature exports match the three archived GitHub feature tables after sorting by sample ID (maximum absolute numeric difference below `1.2e-13`). The later 512-sample Drive model uses 24 predictors.
+
 ## Dataset
 
 ### Data Collection & Setup
@@ -85,6 +87,9 @@ Run `python code/run_pipeline.py --mode train --seed 42` from the repository roo
 | R² | 0.840 | 0.840 | 0.840 |
 
 Section V.B reports a condition number of 9.29 × 10⁶. The rerun gives approximately 1.21 × 10¹⁵ for the standardized training design matrix including the intercept, consistent with the committed diagnostic in [`outputs/metrics_summary.json`](outputs/metrics_summary.json). The cause of the gap remains unverified. Both values indicate severe multicollinearity.
+
+
+The rerun used NumPy 1.26.4, SciPy 1.17.1, and scikit-learn 1.9.1. The standardized training matrix is numerically rank-deficient at that scikit-learn cutoff, so solver or dependency changes can alter the fit. The original training notebook and numerical environment have not been recovered.
 
 ### Actual vs. Predicted Moisture
 
