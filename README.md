@@ -11,6 +11,12 @@ Official implementation, sample images, and archived feature tables for our pape
 > Department of Mathematics, Princess Chulabhorn Science High School Phetchaburi, Thailand  
 > Published in *IEEE iSAI-NLP 2025* · [IEEE Xplore](https://ieeexplore.ieee.org/document/11320486) · [Web Demo](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/)
 
+## Dataset access
+
+The [web demo](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/) includes 45 sample images. The [feature tables and workbook](data/features/) are public and can be used to rerun the paper's regression.
+
+For the **512 full-resolution photos and their original moisture labels**, [email Kirati Pothidang](mailto:pkirati711@gmail.com?subject=Rice%20moisture%20dataset%20access) with your GitHub username and a short description of how you plan to use the data.
+
 ---
 
 ## Overview
@@ -47,22 +53,23 @@ The earlier 296-sample Drive feature exports match the three archived GitHub fea
 - **Camera & Settings:** **FUJIFILM X100T** (`4896 × 3264` px), fixed **ISO 200**, aperture **f/11**, shutter speed ~`1/10` – `1/14` s (consistent across all captures).
 - **Collection Timeline & Dataset Scope:**
   - **Main Dataset (`0001.jpg`–`0296.jpg`, 296 samples, Jun 2024 – Apr 2025):** Initial collection used for feature selection (`data/features/`), OLS model training, and all results reported in the IEEE iSAI-NLP 2025 paper and `outputs/`.
-  - **Extra Dataset (`data/extra_dataset/`, `0297.jpg`–`0512.jpg`, 216 samples, Jul 2025 – Aug 2025):** Additional samples collected afterward under the exact same FUJIFILM X100T lightbox setup (moisture `12.7%`–`30.1%`, mean `21.28%`), stored separately with its own `mapping.csv` and `pictures/`.
+  - **Extra Dataset (`0297.jpg`–`0512.jpg`, 216 samples, Jul 2025 – Aug 2025):** Later samples captured with the same lightbox setup. The private dataset repository includes this collection separately.
 
-| Data | Samples | Moisture Range | Access |
-| :--- | :---: | :---: | :--- |
-| Study photos and reference labels | **296** | 9.6% – 30.2% (mean 21.08%) | Available by request |
-| Additional photos and reference labels | **216** | 12.7% – 30.1% (mean 21.28%) | Available by request |
-| Study feature tables and workbook | **296** | 9.6% – 30.2% (mean 21.08%) | Public in [`data/features/`](data/features/) |
-| Demo image samples | **45** | — | Public in the [web demo](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/) |
+| Collection | Samples | Moisture range |
+| :--- | ---: | :--- |
+| Published study | 296 | 9.6%–30.2% (mean 21.08%) |
+| Additional collection | 216 | 12.7%–30.1% (mean 21.28%) |
 
-### Dataset access
+### Rebuild from the original photos
 
-Email [Kirati Pothidang](mailto:pkirati711@gmail.com?subject=Rice%20moisture%20dataset%20access) with your GitHub username and a short description of your intended use. Approved researchers receive access to the private dataset repository, which contains the 512 full-resolution photos and their original moisture label files.
+After receiving access, clone the private dataset repository, run `git lfs pull` there, and copy its `data/` contents into this repository's `data/` folder. Preserve the original directory structure.
 
-After approval, clone the private repository with Git LFS enabled and run `git lfs pull`. Copy its `data/` contents into this repository's `data/` folder, preserving relative paths. The study images and labels go in `data/pictures/` and `data/mapping.csv`. The additional collection goes in `data/extra_dataset/`.
+```sh
+python -m pip install -r code/requirements.txt
+python code/run_pipeline.py --mode extract_and_train --seed 42
+```
 
-Install dependencies with `python -m pip install -r code/requirements.txt`. From the repository root, run `python code/run_pipeline.py --mode extract_and_train --seed 42` to extract features and fit OLS on the 296 study images. The additional 216 images are distributed for separate use. Full extraction regenerates the feature tables in the working checkout. To reproduce the archived workbook evaluation, use the `--mode train` command under [Archived workbook rerun](#archived-workbook-rerun) with the public files.
+This regenerates the feature tables and fits OLS using the 296 study images. For the public-data evaluation, follow the [archived workbook instructions](#archived-workbook-rerun).
 
 ---
 
@@ -95,7 +102,6 @@ Run `python code/run_pipeline.py --mode train --seed 42` from the repository roo
 | R² | 0.840 | 0.840 | 0.840 |
 
 Section V.B reports a condition number of 9.29 × 10⁶. The rerun gives approximately 1.21 × 10¹⁵ for the standardized training design matrix including the intercept, consistent with the committed diagnostic in [`outputs/metrics_summary.json`](outputs/metrics_summary.json). The cause of the gap remains unverified. Both values indicate severe multicollinearity.
-
 
 The rerun used NumPy 1.26.4, SciPy 1.17.1, and scikit-learn 1.9.1. The standardized training matrix is numerically rank-deficient at that scikit-learn cutoff, so solver or dependency changes can alter the fit. The original training notebook and numerical environment have not been recovered.
 
@@ -133,7 +139,7 @@ rice-moisture-prediction/
 │   ├── styles.css
 │   ├── app.js
 │   ├── data/demo_data.json
-│   └── assets/samples/                    # 6-stage visual pipeline previews for 12 test samples
+│   └── assets/samples/                    # Preview images for 45 test samples
 └── outputs/                               # Saved metrics, ANOVA table, equation, plot, and model bundle
 ```
 
