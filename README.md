@@ -1,5 +1,7 @@
 # Rice Paddy Moisture Prediction via Image Color Analysis
 
+**License: [MIT (code only)](LICENSE).** See [Code License](#code-license) for covered files.
+
 [![IEEE Xplore](https://img.shields.io/badge/IEEE%20Xplore-iSAI--NLP%202025-00629B?logo=ieee&logoColor=white)](https://ieeexplore.ieee.org/document/11320486)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?logo=github)](https://mongzaza.github.io/Rice-Moisture-Predict-via-Color/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](code/requirements.txt)
@@ -143,7 +145,7 @@ rice-moisture-prediction/
 
 ## Code License
 
-The [MIT License](code/LICENSE) applies only to the first-party source files listed below:
+The [MIT License](LICENSE) applies only to the first-party source files listed below:
 
 - [`code/config.py`](code/config.py)
 - [`code/01_preprocess_and_extract.py`](code/01_preprocess_and_extract.py)
