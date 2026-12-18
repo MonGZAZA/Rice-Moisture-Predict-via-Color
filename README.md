@@ -141,6 +141,24 @@ rice-moisture-prediction/
 
 ---
 
+## Code License
+
+The [MIT License](code/LICENSE) applies only to the first-party source files listed below:
+
+- [`code/config.py`](code/config.py)
+- [`code/01_preprocess_and_extract.py`](code/01_preprocess_and_extract.py)
+- [`code/02_correlation_select.py`](code/02_correlation_select.py)
+- [`code/03_train_and_evaluate.py`](code/03_train_and_evaluate.py)
+- [`code/predict.py`](code/predict.py)
+- [`code/run_pipeline.py`](code/run_pipeline.py)
+- [`code/build_demo_site.py`](code/build_demo_site.py)
+- [`docs/index.html`](docs/index.html)
+- [`docs/styles.css`](docs/styles.css)
+- [`docs/app.js`](docs/app.js)
+- [`docs/upload.js`](docs/upload.js)
+
+It does not cover datasets, photos or previews, spreadsheets, generated demo data (including `docs/demo_data.js` and `docs/data/demo_data.json`), trained model parameters and other research outputs, or the IEEE paper. This notice does not grant a license for those materials. Third-party dependencies remain under their own licenses.
+
 ## Citation
 
 If you use this code or dataset in your research, please cite:
